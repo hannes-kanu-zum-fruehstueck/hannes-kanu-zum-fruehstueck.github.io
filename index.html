@@ -1,0 +1,1344 @@
+<meta charset="utf-8">
+<title>Hannes Wagner - B2B SaaS Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..500&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  /* ---------- Tokens: hell (Grundzustand) ---------- */
+  :root {
+    --paper:      #F4F6F5;
+    --surface:    #FFFFFF;
+    --surface-2:  #EDF1EF;
+    --ink:        #12171A;
+    --ink-soft:   #3A4749;
+    --muted:      #5C6A6B;
+    --rule:       #DCE3E1;
+    --accent:     #0E6A64;
+    --accent-ink: #FFFFFF;
+    --accent-dim: #0E6A6414;
+    --warm:       #9C6321;
+    --focus:      #0E6A64;
+    --shadow:     0 1px 2px #12171A0A, 0 8px 24px -12px #12171A1F;
+
+    --measure: 64ch;
+    --step--1: clamp(.78rem, .76rem + .1vw, .84rem);
+    --step-0:  clamp(1rem, .97rem + .16vw, 1.09rem);
+    --step-1:  clamp(1.2rem, 1.13rem + .34vw, 1.42rem);
+    --step-2:  clamp(1.5rem, 1.36rem + .68vw, 1.98rem);
+    --step-3:  clamp(2rem, 1.7rem + 1.5vw, 3.1rem);
+    --step-4:  clamp(2.7rem, 1.9rem + 3.9vw, 5.4rem);
+  }
+
+  /* ---------- Tokens: dunkel per Systemeinstellung ---------- */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper:      #0D1312;
+      --surface:    #141C1B;
+      --surface-2:  #1B2524;
+      --ink:        #E9EEEC;
+      --ink-soft:   #B7C3C1;
+      --muted:      #8B9C99;
+      --rule:       #253331;
+      --accent:     #59BDB1;
+      --accent-ink: #06201E;
+      --accent-dim: #59BDB11F;
+      --warm:       #D9A462;
+      --focus:      #59BDB1;
+      --shadow:     0 1px 2px #00000040, 0 10px 28px -14px #00000073;
+    }
+  }
+
+  /* ---------- Tokens: dunkel per ausdrücklicher Wahl ---------- */
+  :root[data-theme="dark"] {
+    --paper:      #0D1312;
+    --surface:    #141C1B;
+    --surface-2:  #1B2524;
+    --ink:        #E9EEEC;
+    --ink-soft:   #B7C3C1;
+    --muted:      #8B9C99;
+    --rule:       #253331;
+    --accent:     #59BDB1;
+    --accent-ink: #06201E;
+    --accent-dim: #59BDB11F;
+    --warm:       #D9A462;
+    --focus:      #59BDB1;
+    --shadow:     0 1px 2px #00000040, 0 10px 28px -14px #00000073;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: var(--step-0);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: Newsreader, Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    line-height: 1.1;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .mono {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: var(--step--1);
+    letter-spacing: .04em;
+  }
+
+  .label {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: .72rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .shell {
+    width: min(100% - 2.5rem, 74rem);
+    margin-inline: auto;
+  }
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: .7rem 1.1rem;
+    z-index: 200;
+  }
+  .skip:focus { left: .5rem; top: .5rem; }
+
+  /* ---------- Fortschritt + Navigation ---------- */
+  .progress {
+    position: fixed;
+    inset: 0 auto auto 0;
+    height: 2px;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    background: var(--accent);
+    z-index: 120;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .topbar__inner {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 3.75rem;
+  }
+
+  .mark {
+    font-family: Newsreader, Georgia, serif;
+    font-size: 1.15rem;
+    letter-spacing: .01em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .mark b { font-weight: 600; }
+
+  .navlinks {
+    display: flex;
+    gap: .35rem;
+    margin: 0 auto 0 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .navlinks::-webkit-scrollbar { display: none; }
+
+  .navlinks a {
+    display: block;
+    padding: .45rem .7rem;
+    border-radius: 999px;
+    font-size: var(--step--1);
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .18s, background-color .18s;
+  }
+  .navlinks a:hover { color: var(--ink); background: var(--surface-2); }
+  .navlinks a[aria-current="true"] { color: var(--accent); background: var(--accent-dim); }
+
+  .themebtn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .45rem .75rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink-soft);
+    cursor: pointer;
+    font: inherit;
+    font-size: var(--step--1);
+  }
+  .themebtn:hover { border-color: var(--accent); color: var(--accent); }
+  .themebtn svg { width: 1em; height: 1em; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: clamp(3rem, 7vw, 6rem) 0 clamp(2.5rem, 5vw, 4rem); }
+
+  .hero__grid {
+    display: grid;
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    grid-template-columns: 1fr;
+    align-items: end;
+  }
+  @media (min-width: 56rem) {
+    .hero__grid { grid-template-columns: minmax(0, 1fr) 15rem; }
+  }
+
+  .hero h1 {
+    font-size: var(--step-4);
+    letter-spacing: -.02em;
+    margin: .6rem 0 0;
+  }
+
+  .hero__role {
+    font-family: Newsreader, Georgia, serif;
+    font-style: italic;
+    font-size: var(--step-2);
+    color: var(--accent);
+    margin: .35rem 0 0;
+    line-height: 1.25;
+  }
+
+  .portrait {
+    width: min(15rem, 60vw);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    filter: grayscale(1) contrast(1.03);
+    box-shadow: var(--shadow);
+    justify-self: start;
+  }
+
+  .facts {
+    display: grid;
+    gap: 0;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    margin-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--rule);
+  }
+  .facts div {
+    padding: 1rem 1.25rem 1rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .facts dt { margin: 0 0 .3rem; }
+  .facts dd { margin: 0; font-size: var(--step-0); line-height: 1.4; }
+
+  /* ---------- Abschnitte ---------- */
+  section { padding: clamp(3rem, 6vw, 5.5rem) 0; border-top: 1px solid var(--rule); }
+
+  .head {
+    display: grid;
+    gap: .5rem;
+    margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  }
+  .head h2 {
+    font-size: var(--step-3);
+    letter-spacing: -.015em;
+  }
+  .head p {
+    margin: 0;
+    color: var(--muted);
+    max-width: var(--measure);
+  }
+
+  .lede {
+    font-size: var(--step-1);
+    line-height: 1.55;
+    max-width: 58ch;
+    color: var(--ink-soft);
+    margin: 0 0 1.25rem;
+  }
+  .lede + p { max-width: var(--measure); color: var(--muted); margin: 0; }
+
+  /* ---------- Werdegang ---------- */
+  .track { display: grid; gap: 0; }
+
+  .stint {
+    border-top: 1px solid var(--rule);
+    display: grid;
+    gap: .35rem 2rem;
+    padding: 1.5rem 0;
+    grid-template-columns: 1fr;
+  }
+  .stint:first-child { border-top: 0; }
+  @media (min-width: 48rem) {
+    .stint { grid-template-columns: 9.5rem minmax(0, 1fr); }
+  }
+
+  .stint__when { padding-top: .3rem; }
+  .stint__when span { display: block; color: var(--warm); }
+
+  .stint__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .stint__head:hover h3 { color: var(--accent); }
+
+  .stint__head h3 {
+    font-size: var(--step-1);
+    transition: color .18s;
+  }
+  .stint__org {
+    display: block;
+    font-family: "Public Sans", sans-serif;
+    font-size: var(--step--1);
+    color: var(--muted);
+    margin-top: .2rem;
+  }
+  .stint__org b { color: var(--ink-soft); font-weight: 600; }
+
+  .chev {
+    flex: none;
+    width: 1.6rem;
+    height: 1.6rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--rule);
+    border-radius: 50%;
+    color: var(--muted);
+    transition: transform .22s, border-color .18s, color .18s;
+  }
+  .stint__head:hover .chev { border-color: var(--accent); color: var(--accent); }
+  .stint__head[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+  .stint__body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .28s ease;
+  }
+  .stint__body > div { overflow: hidden; }
+  .stint__head[aria-expanded="true"] + .stint__body { grid-template-rows: 1fr; }
+
+  .stint__what {
+    color: var(--muted);
+    margin: .9rem 0 0;
+    max-width: var(--measure);
+    font-size: var(--step--1);
+  }
+
+  .duties {
+    list-style: none;
+    margin: .9rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: .6rem;
+    max-width: var(--measure);
+  }
+  .duties li { padding-left: 1.1rem; position: relative; color: var(--ink-soft); }
+  .duties li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .66em;
+    width: .4rem;
+    height: 1px;
+    background: var(--accent);
+  }
+  .duties b { font-weight: 600; color: var(--ink); }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin-top: 1rem;
+  }
+  .stack span {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: .7rem;
+    letter-spacing: .03em;
+    padding: .25rem .5rem;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    color: var(--muted);
+  }
+
+  /* ---------- Kompetenzen ---------- */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-bottom: 1.5rem;
+  }
+  .filters button {
+    font: inherit;
+    font-size: var(--step--1);
+    padding: .4rem .85rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    transition: color .18s, border-color .18s, background-color .18s;
+  }
+  .filters button:hover { color: var(--ink); border-color: var(--ink-soft); }
+  .filters button[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .skills {
+    display: grid;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  }
+  .skills article {
+    background: var(--surface);
+    padding: 1.4rem;
+    transition: opacity .25s;
+  }
+  .skills article[hidden] { display: none; }
+  .skills h3 {
+    font-size: var(--step-1);
+    margin-bottom: .9rem;
+  }
+  .skills ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+  }
+  .skills li {
+    font-size: var(--step--1);
+    padding: .28rem .6rem;
+    background: var(--surface-2);
+    border-radius: 2px;
+    color: var(--ink-soft);
+  }
+  .skills p {
+    margin: 0 0 .9rem;
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .noresult {
+    padding: 1.4rem;
+    color: var(--muted);
+    border: 1px dashed var(--rule);
+  }
+
+  /* ---------- Ausbildung / Persönliches ---------- */
+  .split {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 52rem) { .split { grid-template-columns: 1fr 1fr; } }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 1.5rem;
+  }
+  .card h3 { font-size: var(--step-1); margin-bottom: .2rem; }
+  .card .where { color: var(--muted); font-size: var(--step--1); margin: 0 0 1rem; }
+  .card dl { margin: 0; display: grid; gap: .8rem; }
+  .card dt { font-weight: 600; font-size: var(--step--1); }
+  .card dd { margin: .15rem 0 0; color: var(--muted); font-size: var(--step--1); }
+
+  /* ---------- Kontakt ---------- */
+  .contact__grid {
+    display: grid;
+    gap: clamp(1.75rem, 4vw, 3rem);
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  @media (min-width: 56rem) {
+    .contact__grid { grid-template-columns: minmax(0, 1fr) 18rem; }
+  }
+
+  form { display: grid; gap: 1rem; }
+
+  .field { display: grid; gap: .35rem; }
+  .field label { font-weight: 600; font-size: var(--step--1); }
+
+  .field input,
+  .field select,
+  .field textarea {
+    font: inherit;
+    font-size: var(--step-0);
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: .7rem .85rem;
+    width: 100%;
+    transition: border-color .18s, box-shadow .18s;
+  }
+  .field textarea { min-height: 9rem; resize: vertical; line-height: 1.6; }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-dim);
+  }
+  .field [aria-invalid="true"] { border-color: #C0392B; }
+  :root[data-theme="dark"] .field [aria-invalid="true"],
+  :root:not([data-theme="light"]) .field [aria-invalid="true"] { border-color: #E8796B; }
+
+  .err {
+    font-size: var(--step--1);
+    color: #C0392B;
+    min-height: 1.2em;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .err { color: #E8796B; }
+  }
+  :root[data-theme="dark"] .err { color: #E8796B; }
+
+  .pair {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 34rem) { .pair { grid-template-columns: 1fr 1fr; } }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    align-items: center;
+    margin-top: .3rem;
+  }
+
+  .btn {
+    font: inherit;
+    font-size: var(--step-0);
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .75rem 1.3rem;
+    border-radius: 2px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    text-decoration: none;
+    cursor: pointer;
+    transition: filter .18s;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn--ghost {
+    background: transparent;
+    color: var(--accent);
+  }
+  .btn--ghost:hover { background: var(--accent-dim); filter: none; }
+  .btn[aria-disabled="true"] { opacity: .45; }
+
+  .hint {
+    margin: 0;
+    font-size: var(--step--1);
+    color: var(--muted);
+    max-width: 46ch;
+  }
+  .status {
+    margin: 0;
+    font-size: var(--step--1);
+    color: var(--accent);
+    min-height: 1.3em;
+  }
+
+  .direct {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 1.4rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .direct a {
+    display: grid;
+    gap: .15rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .direct a:hover .dv { color: var(--accent); }
+  .dv { font-size: var(--step-0); word-break: break-word; transition: color .18s; }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 2rem 0 3rem;
+    color: var(--muted);
+    font-size: var(--step--1);
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1.5rem;
+    justify-content: space-between;
+  }
+
+  .up {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    color: var(--ink-soft);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(.5rem);
+    pointer-events: none;
+    transition: opacity .22s, transform .22s, color .18s, border-color .18s;
+    z-index: 110;
+    box-shadow: var(--shadow);
+  }
+  .up[data-show="true"] { opacity: 1; transform: none; pointer-events: auto; }
+  .up:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ---------- Einblenden beim Scrollen ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .reveal[data-seen="true"] { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+  @media print {
+    .topbar, .up, .progress, .filters, form, .themebtn { display: none !important; }
+    .stint__body { grid-template-rows: 1fr !important; }
+    body { background: #fff; color: #000; }
+  }
+</style>
+
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="shell topbar__inner">
+    <a class="mark" href="#top">Hannes&nbsp;<b>Wagner</b></a>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="#profil">Profil</a></li>
+      <li><a href="#werdegang">Werdegang</a></li>
+      <li><a href="#kompetenzen">Kompetenzen</a></li>
+      <li><a href="#ausbildung">Ausbildung</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <button class="themebtn" id="themebtn" type="button" aria-live="polite">
+      <svg id="themeicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"></svg>
+      <span id="themelabel">Theme</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <div class="hero shell">
+    <div class="hero__grid">
+      <div>
+        <p class="label">B2B SaaS · Marketing · Vertrieb</p>
+        <h1>Hannes Wagner</h1>
+        <p class="hero__role">Erster Mitarbeiter, Gründer,<br>Hands-on-Stratege.</p>
+      </div>
+      <img class="portrait" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCADIAMgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD1aSPFQOlX5FqB1oAotHUTx1eZaiZaAKTR0wx4q4y1Gy0AVilRsmRVl1qJhQBTkjxUDpV91zUDx0AUnSoilXXT2qFkoArbKTZVjZSFKAK5WmlKsFaQrQBVK0hSrBWm7aAK5Sm7KslaaVoAgCUBKnC04JQBX2U4JU+ynBKAIQnairKpRQB6G61A4q03SoXFAFVhTGFTuKiIpAQsKicVO/SomHFMCBxULCrL1C1AEBFNIqVhTCKAIJEqBl9quEVBO6p1oArlaTbTTdwAuGYKVGTk4qSGRJlDKwIPSgCMrTStWCtNZaAKxWmlanK0m2gCArmkK1OVppWgCLbSgU/bTlXvQAwLTwtPVeakVKAGKtFWETNFAHbtUL9aleoXNAEbVE9StUTUAQvULtUshqBzQAxjUTmnsahc0gAmmOwUZJxSMeK8/wDidrusLJBofhyEz6jdMEwqlmXPAAA7n/PqGBpeJ/GunafI1rFdxfaB1GN2PoMjJ/EVz+kN4/1yYzwW7rZMflllh8sMD3Azn+dejfCX4I2mgRJrHiVP7T1qTDsJW3xQn0x0Zh69B29T6fNpiKAQoXA5wKQHgc3hDxAbQvc6lKJANuRFkc9jWDZL4j8MTFPJa4ts/wCqIIx/u+n06V77renTgDy5DsPUBRz9a5u60wrIiytlRydwBJ9KAOT0LxJZalJ9mcmC6HBhk4b8PWtsjIyKj8Q+EdI1y2Kyo1tdDmO6h4dD2+tYenX19o2oReH/ABI6/an/AOPS6Ufu7te2D/e9RTA3CKaRipiBjIphFAEVFPIoC0AR7aeopwFOVaAEVakQZoVcmpVXAoAVRRT1FFIDq2NQvzT2OeKYRTAjbgVDIakc1C5pAROahepH61E55pgRt0qBzzUzng1Xc0AVNVvBZ2jS+W0rkhI41GS7k4VR9TXdfCvwBHoKPresul3r1588r4G2BSOI0+g6nv8AhXN+G7WO51+GScfurYeZkjPzE4H416r9sVF2joB1PagDTdFa3yjAe+K5fWLwW8oV3G3qeas3V5PNhIp2XjnCdTXJa3Y38m9hJIfqOaAJtT1ZTCSsi7sc+lcv9qlmnMhkyO3PFN1QyAYdWUf7wrP2TtHmBHI7kCkBuQSBiFAJ9qXxD4ctNf0WSxuG8uUfvLWcDLW8o+64/HqO4rFs7i4jkAdWDD+8tb9pqXyjzMh+uD3FAHCeFtUvbh7vSdat1ttX06XyrmNT8r+ki/7LDkVuEVW8ewQRa7pviOLCTHFrcYH+siY8Z91bBH41cxxTAiIoxTyKMYoATHelWl605aAFUU8CkFPFADlFFC0UgOlqKRucCnM1RnnmmBG54qFzUslQtQBG1RN15qRqjY0AQynjFV2qZzULGgDT8GTg6zcWO7BeFZODz8px/Wu8jWSX5V5rzPw7eWeleJbvVdTnjtbG200mWdwdqZlRRkj1Jpnijx7eaoktn4LuFW2I2yaiYyFPHITOM/p9e1AHqtws1jFmS3D5HA28VzOu65GUfHyqOGIOAD/WvnLX9U8eaVGz2utyMpOBi4xx+R/XrXISeNfH014Fur8zpuAaORwcj2IoA+k49RsrmdhIVJyMAtWhe6np1tbbECjC84I5rwjw74oN/CA8ipcA4OSBzSa74ruklMFhieSJGkkLOAoA9SfekB7NBe287bt4Cn1WmXgZZTKjEq38OOPwr55t/id4vSUwW9ijnd1ity36nArs/DHxO19JAmu6R9ptsgHavlyxjuVPRvoTQB6J4piWfw5O0g/1YyBnBz25+uKnh3GFC/3sc1Xu7+z1bw0bmwmE0clxFHjGGUlx8rKeVOOxq7jimAzFGKceaSgAxzTgKRetPFACgU4CkFOFACrRSpRQBtnrRniimM2KQDXqFqkZqhc0wGPUZ5pzGoyeaAIZOtRgAsB71JIeaiJoA2tL0XTfE8c832C5054rcIimQspbzG+fHRwdnf8ASvLr7QPEUtxe+FtOvNO0VkvJgbiViAw3Z2xKBzwwOPQivdvCMqm7vLaJdotxFFz3JTef1c1neNNB09Gub+/3/YrlVaW4iyGs51G1ZcjnYy4Vj0BVSeCSAD5J8e/DvULEG1bxFb6nOHJknaaQPzjjaSBgY7etcouhzW1zaiKdUBbbKA7ZYk9QD6f0r6O1bRdOubg22pBknb7lwkm5ZB2Pf+dY954DtNKj+2WzG5vJm8qyjkGDI57+yjOS3/6qAOb+F3wnPjK31nUZ/wBxaWc/l7znMsm1chfoSc/WvP8Ax34cuvDuvanY2+5ZIPKAwflkDAkdenP6ivuLwF4dtPCfgKLSQdxWP97LjHmzMdzt+Z/LFeKfGHw7bz+I7bVLiJFtLpBa3LN0XJzG59t2R7bhQB83W0viq1aN7OW6IOCwWJSAcHjn3x+Feh+HNd1u11CGDxFYvPpsx2pfJAVRvqPrW2nhJtOvGFpdyxFXI2Kc49+a67wtplsttLcaxdmeK3O4iU/IvPGF/iY9AOpPAoAw9M8PT3uuR6x9qa1ttOaCWX5jHvQuwUsc9AFJ57CvSwUkUSRsrIwyrDoQehFZ+paJLL4P1CGRTFc6ncRsY2/5ZopXZGfoq8+5atMhVACjCjgD2oAjIpNtPpBxQAAUoFJ70tAC0tIOlFAEsYoojooA2ScVGxzSsajagBGqFzUjGoXPNADGNRn1p5phoAif71MGAwJ6Z5p7dajbrQB6BotvDZeJbvYSf7QiW965H9zj2wBx9a09W1SGG3mVm4PGPWuE8Pa08Oqx/b5x5UFm8UGevLqcH+lZfxA1qSBG2sfmzigDifGOj6LHezT2r3ECMxbZHcMig554BxTvhvrGh6Ve3+teIppBp+mRrNFESXaWTOF68kDk/XFcRPrY1C8JaRmj3YCg/e56n/CvRJZNBTww1hJpIn3xgyPICpUjrg9sev6UAdZH8ZvDXiXw0dQ0m4JgimKFHQo6N1wynnpjFc9rXibw94jt10K/vobW6ukLWxLjcT9P7uf615nrf2SMvawSHyRhsAj9CKztPGnLq8F5cWjuFI/eIQGx2zxz9MigDZ0Y3jSeVHqUsG07SOGHHHG4HH4V6p4J0nT1gN3eyPd3Y+aOWQ58s9MqvCg++M+9eUXV9Yrd+bavkg5MZGCw+nrXZeGdXLRwtG4IbBBz1oA73xKrqthDAw+a5Uk/7Kgk/pxVM1JNduwtVHR/M+Y+mB0qN6QDDRig80namAtApKKAFpRSUDrQBKlFCUUAaTOKjaSomamE5oAc8lMLU00wmgB+6kyKjzRzQAp5NMIp4oxQBk6lGr3J8xmUCIspBx8wI/8Ar1yWua5NqlnPbXLYKgqr+g5Fdh4it7mWz86yj824g+dUxneMfMMfTNeM3mp28+oma3mZLY8Y/vc5/qKAOajt9bkvltdNEZntmBbzCQu0dOR06V69YJ8TJtCimj8BzzB/41IlaTPcDIPv0rnPh/LZz+MvstxhnuJFDqB27An6V754ovri2s/LtZXhCJhVU4wAO1AHz/qEupWczDW/BF6s5+7mFosfgM0+1udVuYnYeDLtrdRhmSEgAemScV0Ws+MbjzTam8mZtwBDMMHt/Ot7wzqclzGA5by2AYqelAHjmp3V6+oed/YFxaWiZ/fTEA5HYgHIrrfh+dugpcOxRDI7pu/u5JFdJ8T/AOzk0xzKwge5GG9TjuBXmias/wBpSISboQAVjBwB7UAeyeHtRj1K5QRxnbbqVDZ9cZFbrjk1z/gm1FvpxuNpDTndyMcdq3WY0AJS8Cmk4FIG9aAF60o6UmaXNABSimZ5pRQBMnSimK1FAEzNTd1R7qM0APLZphOKaWpM5oAdmlBpmaUGgCRaCazdd1zSdBsTe6xqFvY2443ytjJ9AOp/CuD8SfGLw1Fo08ugXL316VIhzAyoD/eJYDIHp3oA6K08XiX44eF/CFlMET7aGvnH8TeW5WL88E/gK5T9oTwINBvzr2jQMmnyuxukTP7hyc7h/sn9K8S0rxFf6R4psvEscrTX1rereBmbl3Dhjn68j8a+2dT1HSPF3ha11vTpFksdQtxIrEZwGHKsPY8EeooA+OvB/iKTTfFdvqDN8kMittPXGfevsKw1vwx4l0uPfeeVNJH/AKpvvdMmvkb4peDbvwnrrT28LSadcPiJk5EZ/u5+vQ1W0jxhd6c0cSsdkYOFDcYIwPrQB614+0C0j1YyQOVRZQfvdV9a6LQdX0bSLKM3PzjZ1D7iMdM149qnjL94zykYYpJGrPk7cHH4Z/QisvV/EvnRYt3KgRBWXGAxBycfmD+dAF74neK7rVPEEoWc+VE5CqOm09R9K6n4ReEm1y/OtXhU6dbsFRAf9YwAx+A6+/Fcp4A8F6j451CMqPJsIZFNxcsOeedo9SRn6c10GieN7Hwp8fPEmjPKLTw9NKLcLglIHijVVf2BwQfqPSgD3kKqIEQAAcACmmo7W6try3W5tLiK4hcZWSJwyn8RStQApNJnmm5ozmgCQGgGmZozzQBIaaDQTxSA0APBopoNFADiaN1MNJQA4tmkzTJXSKNpJHVEUZLMcAfU1w/i74l6Jo8MkNhIuoXuMKqH92D7t3+goA7i5ube0t2uLqeKCJfvPIwVR+JrzzxR8XNHsRJDo0LajKuR5zZSEH2PVvw4968U8U+KdR1q9a71e9eVudkYOFQeiqOAK5/ULsmw837gJwo7/WgDQ+IHiW+8UXct5qM5nYcBFOFjGfuqO1YcN4HRnXITOD7A44/Cq+msGgwehJ3e9JarsZ4SMjJ49QaALU7DZlclR19vevQ/gx8VrjwXO+kXrG40O6fc8Z5MDHguo9D3H4/Xy4yPDK0Y+bHr/EtOV4WH7tEz/tdqAPrjWJNG1vSRJp0trPaXC58suHjcH09OteKa/wDDwRXMv2a6khychZFBH6dulcd4U8T6h4anzBch7ZzmS3PCk+o9DXrOleKrPX7HKlJUUYIz8yf4UAebP4N11rkRLJbzccEsRn25rs/AvwskmlgufEF8FhWXLxRD7ynk8+/T2reaO3ystq7Bl/hk/wARXSaFqdva2Sm9fL8hVxx+Pc0AdzbvpHh3w6JLSGGys7eM7VUYGByfr3ya+MdR1I6v4w1PW3J23d1LMM+jEkfpXpfxz8fyXlp/wj+n3CrG/wDx8sjfwj+Dj1715TpyqsBZPmU9c/SgDd8MeKdb8OXST6RqM9sHwSitlG/3l6GvY/CHxwt5XW18T2Ygbp9ptwSv1Kdfy/Kvn/P7qFiegGalu24B7YoA+wtC8YeGtefZpesW08v/ADyLbH/75bBrbziviOCVsDDkMhypB5H09K9G8GfF3xJozR2mosurWg4AmOJAPZ/8c0AfS26jdXNeDvGmheKoc6dc7bgLl7aT5ZF/DuPcV0VAEganA1EDT1oAeKKbmigAya5zxz4vsfDFiWcrPfOP3NsGwT/tN6L/AD7Vh/E/x0dAlGl6bJELwrmaYjcIc9Fx/ePXmvCNV1C8vrlp7ieSRpWy0jHLMfXJoA2fFvjPVNZlEt/eNKAx2wL8saewXp+Jya5HUbuRuXYhiB0pNRk2SoycKvAFU7hg4PU96AGwgysA3Vuvek12QrbpH37VJYDBLEcCs7WZd9wVyeKADTmHkke9TTMDIjD744qrZ8RgHvViTOAQOnNAEd9/q0mUYZar7d+JI+D/ADq0uJEKnpVWIFCyHscEUASwTIzgSpk59K2vDqavf+ILLSvD5UX9w+EYsEUDqc54AwPyrpNM8MfD+f4Jar4kvfFckPjGG/WGy0kMuJYspyUxuIILtuBAXYAetedWl5dWOoJe2VxJBcRPujljbDKfagD1bUfEGv8AhHxK/h7xZpkMd1GUzJBKCNrdGHYj8ulY/ivxndNLNHYyGIAFFKnn65rh9X1XUdY1J9R1S+mu7t8bpZTknAwB9BViFDNbtO4DKBu3HpnpQBm3TFiMnJA61NYGRLeZiD5ZGAe26m3wUsoUDPfFb914mu7r4e6b4Qa3tEtdP1Ce8WRY8TO8qqpDHuAEGOP5CgDMb5rZAPSpSfMtB7CmL8sK+wp1t91loAgVivHUVOGDbSp5BzUcqYYkelMjP7wYoA1LS/uNPvorm2nlt3B3JJGxVkPqDX0T8HvHreIrc6Tqsqf2pCu5X6faE9fqO/51823ahohgdsir/hbU7mwu4b20lMdxauHjYe39KAPskGjcayPCWuW/iLw7aavbcLOnzp3Rxwy/ga1RQBIG4optFAHylqtzLPKWeZ3d5CzyMclieSSe5JrKeYsqrjr90k/0p+oSblLZ46Zx0AqgZiykAc4yecdPWgA1I/uuDnPeqZbeNueTxU2/fE65zjkVXtjl8HsaALkZ8qA9ABWFITJcFjzk1r3jbYD7jFZUK5kzjpQBOmFqwc7R7VGE5FWB0/pQBXX0oKLvDEdetOYc9aU4IPpQBHJHN5DJA3yN1HeqbRGMASrgdiO1X1yuMU/crghlz60AZEqFfceoq5bSSpY+SX+R237f5UyaJRJ5atjJxgivSvEPgDSbT4EaF8Q7PWGkv73UpLK5smZdqAFwu0D5twCAnPZx07gHmgG+cE9AMnFSsAW4FMjAX8qeOW9qAJkGYwKIGw547U5eEPHfimA4lzjHPT0oAmbniqr/ACS8jgVa/iAqK5Xo34UAWJP9Sr9h1qHTyUvSvZhU0XzWhB6DrVSNjHcpnqrcH2oA9v8A2d/EPkald+HJ3/d3A8+3yejgfMPxHP4V7fmvkPw1qcuk+I7fUIG/eW7rIMd8HkfiMivrSwu4b2xgvIGDRTxrIhHoRmgCwWoppooA+O7x/wDR1Hfnms5ZOWyC2edvrRRQAtq7eZIrAbiDkDtTIOJ8UUUAO1EgIFGPWqtoD5hx6UUUAWgOcnmn59hmiigCEnnOaTOOCaKKAA/pQG5oooAgn5uouM5YZ96e33F543dvfvRRQA0oBgZ71IoGRxRRQBJnAqN/aiigCTPSlf5ocdx1oooAktMbSvTIqncjbLg8EGiigC9bP/xMRz95M/pX0d8CtZOo+EGsZGzLp8vl/wDAG+Zf6j8KKKAPQCaKKKAP/9k=" alt="Porträt von Hannes Wagner" width="240" height="240">
+    </div>
+
+    <dl class="facts">
+      <div>
+        <dt class="label">Seit</dt>
+        <dd>2013 bei WorkGenius</dd>
+      </div>
+      <div>
+        <dt class="label">Rolle</dt>
+        <dd>First Employee Deutschland</dd>
+      </div>
+      <div>
+        <dt class="label">Basis</dt>
+        <dd>Hamburg · Hybrid &amp; Remote</dd>
+      </div>
+      <div>
+        <dt class="label">Abschluss</dt>
+        <dd>M.A. Marketing &amp; Vertrieb</dd>
+      </div>
+    </dl>
+  </div>
+
+  <section id="profil" class="shell">
+    <div class="head reveal">
+      <p class="label">01 — Profil</p>
+      <h2>Aufbauen, wo noch kein Playbook liegt.</h2>
+    </div>
+    <div class="reveal">
+      <p class="lede">Unternehmerisch denkender B2B-SaaS-Experte und Marketing-Stratege mit tiefgreifender Erfahrung in der Skalierung digitaler Geschäftsmodelle. Als erster Mitarbeiter der WorkGenius Group in Deutschland habe ich mit Pioniergeist und Eigeninitiative das Fundament für das Marktwachstum einer innovativen Freelancer-Lösung gelegt.</p>
+      <p>Ergänzt wird dieses Profil durch meine Erfolge als Gründer eines Special-Interest-Online-Magazins sowie als beratender Freelancer im Agentur- und Unternehmensumfeld. Meine ausgeprägte Affinität für moderne Technologien und Künstliche Intelligenz (Google Gemini, Claude Code) verbinde ich mit einer absoluten Hands-on-Mentalität, unbedingter Loyalität sowie fundiertem Know-how in datengetriebenem Vertrieb und Marketing.</p>
+    </div>
+  </section>
+
+  <section id="werdegang" class="shell">
+    <div class="head reveal">
+      <p class="label">02 — Werdegang</p>
+      <h2>Fünf Stationen, alle noch aktiv.</h2>
+      <p>Chronologisch nach Beginn. Jede Station lässt sich für die Details aufklappen.</p>
+    </div>
+
+    <div class="track" id="track">
+      <article class="stint reveal">
+        <p class="stint__when mono">Aug. 2013<span>Hamburg</span></p>
+        <div>
+          <button class="stint__head" type="button" aria-expanded="true" aria-controls="s1">
+            <span>
+              <h3>Erster Mitarbeiter / First Employee</h3>
+              <span class="stint__org"><b>WorkGenius Group</b> · Vollzeit</span>
+            </span>
+            <span class="chev" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 9l7 7 7-7"/></svg>
+            </span>
+          </button>
+          <div class="stint__body" id="s1">
+            <div>
+              <p class="stint__what">WorkGenius ist eine innovative und rechtssichere Freelancer-Recruiting- und Management-Lösung zur optimalen Findung, Steuerung und Bezahlung von Freelancern.</p>
+              <ul class="duties">
+                <li><b>Pionierarbeit &amp; Business Development:</b> Maßgebliche Unterstützung der Gründer beim strategischen Aufbau des Deutschlandgeschäfts ohne bestehendes Playbook, was das Fundament für das weitere Marktwachstum und die Skalierung legte.</li>
+                <li><b>Sales Excellence &amp; CRM:</b> Herausragende Vertriebserfolge und maßgebliche Implementierung von Go-to-Market-Strategien im B2B-Segment von Tag 1 an, unterstützt durch strukturierte CRM- und Outbound-Prozesse.</li>
+                <li><b>Hands-on Marketing &amp; SEO:</b> Eigenverantwortliche, kreative Konzeptionierung und Erstellung eigener Marketingmaterialien, Steuerung von SEO- und SEM-Kampagnen zur Leadgenerierung sowie Aufbau von zielgruppenspezifischem Newsletter- und E-Mail-Marketing.</li>
+                <li><b>Messen &amp; Events:</b> Planung und Durchführung von Messen wie OMR oder dmexco sowie von Workshops, Networking-Dinners und Impulsvorträgen.</li>
+                <li><b>Innovation &amp; KI:</b> Proaktiver Problemlöser über den eigenen Fachbereich hinaus und Einsatz modernster KI-Technologien zur Prozessoptimierung in Vertrieb und Marketing.</li>
+                <li><b>Kundenbindung &amp; Beratung:</b> Verantwortung für strategische HR- und IT-Beratung sowie Verhandlungsführung auf Entscheiderebene.</li>
+              </ul>
+              <p class="stack">
+                <span>Google Gemini</span><span>Claude Code</span><span>HubSpot</span><span>Pipedrive</span><span>Hublead</span><span>hunter.io</span><span>Semrush</span><span>SE Ranking</span><span>MailChimp</span><span>Woodpecker</span><span>WordPress</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="stint reveal">
+        <p class="stint__when mono">Feb. 2017<span>Hamburg</span></p>
+        <div>
+          <button class="stint__head" type="button" aria-expanded="false" aria-controls="s2">
+            <span>
+              <h3>Founding Editor</h3>
+              <span class="stint__org"><b>Kanu zum Frühstück</b> · Selbstständig</span>
+            </span>
+            <span class="chev" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 9l7 7 7-7"/></svg>
+            </span>
+          </button>
+          <div class="stint__body" id="s2">
+            <div>
+              <p class="stint__what">Kanu zum Frühstück ist das führende Online-Magazin für den Kanusport mit tiefgreifenden News, Ratgebern sowie Test- und Erfahrungsberichten.</p>
+              <ul class="duties">
+                <li><b>Plattformaufbau &amp; Skalierung:</b> Gründung und ganzheitliche Skalierung der Plattform inklusive technischem Setup, CMS-Administration und UX/UI-Design.</li>
+                <li><b>Content &amp; SEO:</b> Datengetriebene Content-Strategie und SEO-Copywriting zur nachhaltigen organischen Reichweitensteigerung, flankiert durch zielgerichtetes Newsletter- und E-Mail-Marketing.</li>
+                <li><b>Tracking &amp; Performance:</b> Implementierung von Tracking-Strukturen und ganzheitliche Erfolgsmessung sowie detailliertes Reporting.</li>
+                <li><b>Monetarisierung &amp; B2B:</b> Monetarisierung und Skalierung durch strategisches Affiliate-Management, Einbindung von Affiliate-Netzwerken und Aufbau von B2B-Partnerschaften.</li>
+                <li><b>Datenschutz &amp; Rechtssicherheit:</b> Integration von DSGVO-konformen Cookie-Bannern, Datenschutzerklärung, Impressum und SSL-Verschlüsselung.</li>
+              </ul>
+              <p class="stack">
+                <span>WordPress</span><span>GA4</span><span>Search Console</span><span>Seobility</span><span>MailChimp</span><span>AWIN</span><span>Amazon PartnerNet</span><span>CJ</span><span>Impact</span><span>Make</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="stint reveal">
+        <p class="stint__when mono">Juli 2024<span>Hamburg</span></p>
+        <div>
+          <button class="stint__head" type="button" aria-expanded="false" aria-controls="s3">
+            <span>
+              <h3>Freelance Consultant — Marketing &amp; SEO</h3>
+              <span class="stint__org"><b>Agentur Dialogbild</b></span>
+            </span>
+            <span class="chev" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 9l7 7 7-7"/></svg>
+            </span>
+          </button>
+          <div class="stint__body" id="s3">
+            <div>
+              <p class="stint__what">Dialogbild ist eine Spezialagentur für die Visualisierung komplexer Unternehmensstrategien und Change-Prozesse.</p>
+              <ul class="duties">
+                <li><b>SEO &amp; Content:</b> Umfassende Keyword-Recherche und -Analyse, On-Page-Optimierung sowie strategisches Content-Management und Copywriting.</li>
+                <li><b>Automatisierung &amp; Outreach:</b> Konzeption und Umsetzung von gezieltem E-Mail-Outreach inklusive fortgeschrittener E-Mail-Automatisierung.</li>
+                <li><b>Social Media &amp; Analytics:</b> Betreuung und Optimierung der LinkedIn-Präsenz.</li>
+                <li><b>Tracking &amp; Performance:</b> Implementierung von Tracking-Strukturen und ganzheitliche Erfolgsmessung sowie detailliertes Reporting.</li>
+              </ul>
+              <p class="stack">
+                <span>Google Gemini</span><span>Woodpecker</span><span>WordPress</span><span>GA4</span><span>Search Console</span><span>Seobility</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="stint reveal">
+        <p class="stint__when mono">Nov. 2025<span>Hamburg</span></p>
+        <div>
+          <button class="stint__head" type="button" aria-expanded="false" aria-controls="s4">
+            <span>
+              <h3>Freelance Consultant — Marketing &amp; SEO</h3>
+              <span class="stint__org"><b>Weisselberg</b> · Kitchen and Interior</span>
+            </span>
+            <span class="chev" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 9l7 7 7-7"/></svg>
+            </span>
+          </button>
+          <div class="stint__body" id="s4">
+            <div>
+              <p class="stint__what">Die Weisselberg GmbH mit Sitz in Hamburg-Sasel ist ein traditionsreiches Familienunternehmen, das auf exklusive Küchenplanung und ganzheitliches Interior Design spezialisiert ist.</p>
+              <ul class="duties">
+                <li><b>SEO &amp; Content:</b> Umfassende Keyword-Recherche und -Analyse, On-Page-Optimierung sowie strategisches Content-Management und Copywriting.</li>
+                <li><b>Tracking &amp; Performance:</b> Implementierung von Tracking-Strukturen und ganzheitliche Erfolgsmessung sowie detailliertes Reporting.</li>
+                <li><b>Relaunch der Website:</b> Ganzheitliche Steuerung und Umsetzung inkl. Informationsarchitektur und Sitemap, UI- und Responsive Design, SEO-Strategie und Keyword-Mapping, Weiterleitungsplan, CMS-Auswahl und Setup sowie Funktionsprüfung.</li>
+              </ul>
+              <p class="stack">
+                <span>Google Gemini</span><span>WordPress</span><span>GA4</span><span>Search Console</span><span>Seobility</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="stint reveal">
+        <p class="stint__when mono">Mai 2026<span>Neubrandenburg · Rostock</span></p>
+        <div>
+          <button class="stint__head" type="button" aria-expanded="false" aria-controls="s5">
+            <span>
+              <h3>Freelance Consultant — Marketing &amp; SEO</h3>
+              <span class="stint__org"><b>Immobilienhaus Wagner</b></span>
+            </span>
+            <span class="chev" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 9l7 7 7-7"/></svg>
+            </span>
+          </button>
+          <div class="stint__body" id="s5">
+            <div>
+              <p class="stint__what">Das Immobilienhaus Wagner ist ein regional führender Immobilienmakler mit Standorten in Neubrandenburg und Rostock.</p>
+              <ul class="duties">
+                <li><b>Dienstleistersteuerung:</b> Strategische Steuerung und Koordination externer Dienstleister für SEA, Meta Ads, SEO und Instagram-Marketing.</li>
+                <li><b>SEO &amp; Content:</b> Umfassende Keyword-Recherche und -Analyse, On-Page-Optimierung sowie strategisches Content-Management und Copywriting.</li>
+                <li><b>Automatisierung &amp; Outreach:</b> Konzeption und Umsetzung von gezieltem E-Mail-Outreach inklusive fortgeschrittener E-Mail-Automatisierung.</li>
+                <li><b>Relaunch der Website:</b> Ganzheitliche Steuerung und Umsetzung inkl. Informationsarchitektur, UI-Design, SEO-Strategie, Weiterleitungsplan und CMS-Setup.</li>
+                <li><b>Offline Marketing &amp; Sponsoring:</b> Planung und Durchführung von Werbung auf Straßenmobiliar sowie Sponsoring von Sportevents und kulturellen Veranstaltungen.</li>
+              </ul>
+              <p class="stack">
+                <span>Propstack</span><span>Brevo</span><span>Data Studio</span><span>GA4</span><span>Search Console</span><span>Seobility</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="kompetenzen" class="shell">
+    <div class="head reveal">
+      <p class="label">03 — Kompetenzen</p>
+      <h2>Werkzeuge, Disziplinen, Haltung.</h2>
+      <p>Nach Bereich filtern, um nur das zu sehen, was für die Rolle zählt.</p>
+    </div>
+
+    <div class="filters reveal" id="filters" role="group" aria-label="Kompetenzen filtern">
+      <button type="button" data-cat="alle" aria-pressed="true">Alle</button>
+      <button type="button" data-cat="tech" aria-pressed="false">Technologie &amp; Tools</button>
+      <button type="button" data-cat="marketing" aria-pressed="false">Marketing &amp; Sales</button>
+      <button type="button" data-cat="mindset" aria-pressed="false">Haltung</button>
+    </div>
+
+    <div class="skills reveal" id="skills">
+      <article data-cat="tech">
+        <h3>Künstliche Intelligenz</h3>
+        <p>Prozessoptimierung in Vertrieb und Marketing.</p>
+        <ul><li>Google Gemini</li><li>Claude Code</li></ul>
+      </article>
+      <article data-cat="tech">
+        <h3>CRM &amp; Sales</h3>
+        <p>Outbound-Prozesse und Pipeline-Struktur.</p>
+        <ul><li>HubSpot</li><li>Pipedrive</li><li>Propstack</li><li>Hublead</li><li>hunter.io</li></ul>
+      </article>
+      <article data-cat="tech">
+        <h3>SEO &amp; Analytics</h3>
+        <p>Von der Keyword-Analyse bis zum Reporting.</p>
+        <ul><li>Semrush</li><li>SE Ranking</li><li>Seobility</li><li>Google Search Console</li><li>GA4</li><li>Google Data Studio</li></ul>
+      </article>
+      <article data-cat="tech">
+        <h3>E-Mail &amp; Outreach</h3>
+        <p>Newsletter, Sequenzen, Automatisierung.</p>
+        <ul><li>MailChimp</li><li>Woodpecker</li><li>Brevo</li></ul>
+      </article>
+      <article data-cat="tech">
+        <h3>Automatisierung, CMS &amp; Affiliate</h3>
+        <p>Betrieb und Monetarisierung eigener Plattformen.</p>
+        <ul><li>Make</li><li>WordPress</li><li>AWIN</li><li>Amazon PartnerNet</li><li>CJ</li><li>Impact</li></ul>
+      </article>
+      <article data-cat="marketing">
+        <h3>B2B &amp; Business Development</h3>
+        <p>Markteintritt, Vertrieb, Entscheiderebene.</p>
+        <ul><li>B2B-Marketing</li><li>Business Development</li><li>Vertrieb</li><li>Dienstleistersteuerung</li></ul>
+      </article>
+      <article data-cat="marketing">
+        <h3>Content &amp; Kanäle</h3>
+        <p>Hands-on erstellt, nicht nur gebrieft.</p>
+        <ul><li>Hands-on Content Creation</li><li>SEO &amp; Copywriting</li><li>SEM</li><li>Newsletter-Marketing</li><li>LinkedIn</li><li>Instagram</li><li>UX/UI Design</li><li>Website-Relaunch</li></ul>
+      </article>
+      <article data-cat="marketing">
+        <h3>Messen, Events &amp; Offline</h3>
+        <p>Von der Standplanung bis zum Sponsoring.</p>
+        <ul><li>OMR</li><li>dmexco</li><li>Workshops</li><li>Networking-Dinners</li><li>Offline Marketing</li><li>Sponsoring</li></ul>
+      </article>
+      <article data-cat="mindset">
+        <h3>Arbeitsweise</h3>
+        <p>Geprägt durch Leistungssport im Kanurennsport.</p>
+        <ul><li>Hohe Eigeninitiative</li><li>Innovationsdrang</li><li>Hands-on-Mentalität</li><li>Loyalität &amp; Verlässlichkeit</li><li>Teamgeist</li><li>Eiserne Disziplin</li></ul>
+      </article>
+    </div>
+    <p class="noresult" id="noresult" hidden>Keine Kompetenzen in diesem Bereich.</p>
+  </section>
+
+  <section id="ausbildung" class="shell">
+    <div class="head reveal">
+      <p class="label">04 — Ausbildung &amp; Persönliches</p>
+      <h2>Fundament und Antrieb.</h2>
+    </div>
+
+    <div class="split">
+      <div class="card reveal">
+        <p class="label">2011 – 2013</p>
+        <h3>Master of Arts (M.A.)</h3>
+        <p class="where">Marketing- und Vertriebsmanagement · FHDW Hannover</p>
+        <dl>
+          <div>
+            <dt>Management</dt>
+            <dd>Leadership, Strategische Planung, International Management, Unternehmensentwicklung sowie Projekt- und Change Management.</dd>
+          </div>
+          <div>
+            <dt>Marketing</dt>
+            <dd>Marktforschung, Produkt und Kunde im Fokus des Marketings, Kommunikationsinstrumente und Preismanagement.</dd>
+          </div>
+          <div>
+            <dt>Vertrieb</dt>
+            <dd>Gestaltung des Vertriebsprozesses, Personalmanagement im Vertrieb, Methoden der Absatzsteuerung sowie Verhaltens- und Verkaufspsychologie.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="card reveal">
+        <p class="label">Abseits des Schreibtischs</p>
+        <h3>Sprachen &amp; Interessen</h3>
+        <p class="where">Was mich prägt und ausgleicht.</p>
+        <dl>
+          <div>
+            <dt>Sprachen</dt>
+            <dd>Deutsch (Muttersprache oder zweisprachig), Englisch (fließend).</dd>
+          </div>
+          <div>
+            <dt>Sport</dt>
+            <dd>Kanurennsport und Kanu-Ocean-Sport — die Quelle für Teamgeist und eiserne Disziplin.</dd>
+          </div>
+          <div>
+            <dt>Interessen</dt>
+            <dd>Neue Technologien, gute Musik (z.&nbsp;B. Manfred Krug) und gemeinsame Filmabende mit meinen drei Mädels (aktuell: Harry Potter).</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="shell">
+    <div class="head reveal">
+      <p class="label">05 — Kontakt</p>
+      <h2>Schreiben Sie mir.</h2>
+      <p>Formular ausfüllen und absenden — die fertige Nachricht öffnet sich in Ihrem E-Mail-Programm, adressiert an mich.</p>
+    </div>
+
+    <div class="contact__grid">
+      <form id="kontaktform" novalidate class="reveal">
+        <div class="pair">
+          <div class="field">
+            <label for="f-name">Ihr Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Vor- und Nachname">
+            <p class="err" id="e-name" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-mail">Ihre E-Mail-Adresse</label>
+            <input id="f-mail" name="mail" type="email" autocomplete="email" required placeholder="name@unternehmen.de">
+            <p class="err" id="e-mail" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="pair">
+          <div class="field">
+            <label for="f-firma">Unternehmen <span class="mono">(optional)</span></label>
+            <input id="f-firma" name="firma" type="text" autocomplete="organization" placeholder="Firmenname">
+          </div>
+          <div class="field">
+            <label for="f-anlass">Worum geht es?</label>
+            <select id="f-anlass" name="anlass">
+              <option>Festanstellung</option>
+              <option>Freelance-Mandat</option>
+              <option>Sparring &amp; Beratung</option>
+              <option>Etwas anderes</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-text">Ihre Nachricht</label>
+          <textarea id="f-text" name="text" required placeholder="Ein bis zwei Sätze genügen."></textarea>
+          <p class="err" id="e-text" aria-live="polite"></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn" id="send" href="mailto:hannes@kanu-zum-fruehstueck.com">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>
+            E-Mail-Programm öffnen
+          </a>
+          <button class="btn btn--ghost" id="copy" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="1.5"/><path d="M5 15V4.5A1.5 1.5 0 016.5 3H15"/></svg>
+            Nachricht kopieren
+          </button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+        <p class="hint">Kein E-Mail-Programm eingerichtet? Dann kopieren Sie die Nachricht und senden Sie sie aus Ihrem Webmailer an <span class="mono">hannes@kanu-zum-fruehstueck.com</span>.</p>
+      </form>
+
+      <div class="direct reveal">
+        <a href="mailto:hannes@kanu-zum-fruehstueck.com">
+          <span class="label">E-Mail</span>
+          <span class="dv">hannes@kanu-zum-fruehstueck.com</span>
+        </a>
+        <a href="https://linkedin.com/in/hannes-wagner-workgenius" target="_blank" rel="noopener noreferrer">
+          <span class="label">LinkedIn</span>
+          <span class="dv">hannes-wagner-workgenius</span>
+        </a>
+        <div>
+          <span class="label">Standort</span>
+          <span class="dv">Hamburg, Deutschland<br>Hybrid &amp; Remote</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="shell">
+    <span>© 2026 Hannes Wagner</span>
+    <span class="mono">Hamburg · Hybrid &amp; Remote</span>
+  </footer>
+</main>
+
+<button class="up" id="up" type="button" aria-label="Zurück nach oben">
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function () {
+  "use strict";
+
+  var MAIL = "hannes@kanu-zum-fruehstueck.com";
+  var root = document.documentElement;
+
+  /* ---------- Theme: System / Hell / Dunkel ---------- */
+  var ICON = {
+    system: '<rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 20h8"/>',
+    light:  '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/>',
+    dark:   '<path d="M20 13.5A8.2 8.2 0 1110.5 4a6.6 6.6 0 009.5 9.5z"/>'
+  };
+  var NAMES = { system: "System", light: "Hell", dark: "Dunkel" };
+  var ORDER = ["system", "light", "dark"];
+  var mode = "system";
+
+  try {
+    var saved = localStorage.getItem("hw-theme");
+    if (saved && NAMES[saved]) { mode = saved; }
+  } catch (e) { /* Speicher nicht verfügbar — System bleibt */ }
+
+  var themeBtn = document.getElementById("themebtn");
+  var themeIcon = document.getElementById("themeicon");
+  var themeLabel = document.getElementById("themelabel");
+
+  function applyTheme() {
+    if (mode === "system") { root.removeAttribute("data-theme"); }
+    else { root.setAttribute("data-theme", mode); }
+    themeIcon.innerHTML = ICON[mode];
+    themeLabel.textContent = NAMES[mode];
+    themeBtn.setAttribute("aria-label", "Farbschema: " + NAMES[mode] + ". Klicken zum Wechseln.");
+  }
+
+  themeBtn.addEventListener("click", function () {
+    mode = ORDER[(ORDER.indexOf(mode) + 1) % ORDER.length];
+    applyTheme();
+    try { localStorage.setItem("hw-theme", mode); } catch (e) {}
+  });
+  applyTheme();
+
+  /* ---------- Stationen auf-/zuklappen ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll(".stint__head"), function (btn) {
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+    });
+  });
+
+  /* ---------- Kompetenzen filtern ---------- */
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#skills article"));
+  var noResult = document.getElementById("noresult");
+
+  document.getElementById("filters").addEventListener("click", function (ev) {
+    var btn = ev.target.closest("button[data-cat]");
+    if (!btn) { return; }
+    var cat = btn.getAttribute("data-cat");
+
+    Array.prototype.forEach.call(this.querySelectorAll("button"), function (b) {
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+
+    var shown = 0;
+    cards.forEach(function (card) {
+      var match = cat === "alle" || card.getAttribute("data-cat") === cat;
+      card.hidden = !match;
+      if (match) { shown++; }
+    });
+    noResult.hidden = shown > 0;
+  });
+
+  /* ---------- Aktiver Navigationspunkt ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll("#navlinks a"));
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+
+  function markActive() {
+    var pos = window.scrollY + window.innerHeight * 0.3;
+    var active = -1;
+    sections.forEach(function (sec, i) {
+      if (sec && sec.offsetTop <= pos) { active = i; }
+    });
+    links.forEach(function (a, i) {
+      if (i === active) { a.setAttribute("aria-current", "true"); }
+      else { a.removeAttribute("aria-current"); }
+    });
+  }
+
+  /* ---------- Fortschritt + Zurück-nach-oben ---------- */
+  var bar = document.getElementById("progress");
+  var upBtn = document.getElementById("up");
+
+  function onScroll() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? window.scrollY / max : 0;
+    bar.style.transform = "scaleX(" + Math.min(1, Math.max(0, ratio)) + ")";
+    upBtn.setAttribute("data-show", window.scrollY > window.innerHeight * 0.8 ? "true" : "false");
+    markActive();
+    sweepReveals();
+  }
+
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) { return; }
+    ticking = true;
+    window.requestAnimationFrame(function () { onScroll(); ticking = false; });
+  }, { passive: true });
+  onScroll();
+
+  upBtn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  /* ---------- Einblenden beim Scrollen ----------
+     Der Observer erledigt den Regelfall; sweepReveals() läuft zusätzlich bei
+     jedem Scroll und beim Laden, damit kein Abschnitt unsichtbar hängen bleibt. */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+
+  function sweepReveals() {
+    if (!reveals || !reveals.length) { return; }
+    var limit = window.innerHeight * 0.94;
+    reveals = reveals.filter(function (el) {
+      if (el.getAttribute("data-seen") === "true") { return false; }
+      if (el.getBoundingClientRect().top < limit) {
+        el.setAttribute("data-seen", "true");
+        return false;
+      }
+      return true;
+    });
+  }
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.setAttribute("data-seen", "true");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.01 });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  sweepReveals();
+  window.addEventListener("resize", sweepReveals, { passive: true });
+  window.addEventListener("load", sweepReveals);
+
+  /* ---------- Kontaktformular ---------- */
+  var form = document.getElementById("kontaktform");
+  var fName = document.getElementById("f-name");
+  var fMail = document.getElementById("f-mail");
+  var fFirma = document.getElementById("f-firma");
+  var fAnlass = document.getElementById("f-anlass");
+  var fText = document.getElementById("f-text");
+  var sendLink = document.getElementById("send");
+  var copyBtn = document.getElementById("copy");
+  var status = document.getElementById("status");
+
+  var RULES = [
+    { input: fName, err: document.getElementById("e-name"),
+      test: function (v) { return v.length >= 2; },
+      msg: "Bitte tragen Sie Ihren Namen ein." },
+    { input: fMail, err: document.getElementById("e-mail"),
+      test: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); },
+      msg: "Diese E-Mail-Adresse sieht unvollständig aus." },
+    { input: fText, err: document.getElementById("e-text"),
+      test: function (v) { return v.length >= 10; },
+      msg: "Bitte schreiben Sie mindestens einen Satz." }
+  ];
+
+  function buildBody() {
+    var lines = [];
+    lines.push(fText.value.trim());
+    lines.push("");
+    lines.push("--");
+    lines.push(fName.value.trim());
+    if (fFirma.value.trim()) { lines.push(fFirma.value.trim()); }
+    lines.push(fMail.value.trim());
+    return lines.join("\n");
+  }
+
+  function buildSubject() {
+    var who = fName.value.trim();
+    var firma = fFirma.value.trim();
+    var from = firma ? who + ", " + firma : who;
+    return fAnlass.value + (from ? " — Anfrage von " + from : " — Anfrage über Ihre Website");
+  }
+
+  function refreshLink() {
+    sendLink.href = "mailto:" + MAIL +
+      "?subject=" + encodeURIComponent(buildSubject()) +
+      "&body=" + encodeURIComponent(buildBody());
+  }
+
+  function validate(showErrors) {
+    var ok = true;
+    RULES.forEach(function (rule) {
+      var valid = rule.test(rule.input.value.trim());
+      if (!valid) { ok = false; }
+      if (showErrors) {
+        rule.err.textContent = valid ? "" : rule.msg;
+        rule.input.setAttribute("aria-invalid", valid ? "false" : "true");
+      } else if (valid && rule.err.textContent) {
+        rule.err.textContent = "";
+        rule.input.setAttribute("aria-invalid", "false");
+      }
+    });
+    sendLink.setAttribute("aria-disabled", ok ? "false" : "true");
+    return ok;
+  }
+
+  [fName, fMail, fFirma, fAnlass, fText].forEach(function (el) {
+    el.addEventListener("input", function () { validate(false); refreshLink(); });
+    el.addEventListener("change", function () { validate(false); refreshLink(); });
+  });
+  RULES.forEach(function (rule) {
+    rule.input.addEventListener("blur", function () { validate(true); });
+  });
+
+  sendLink.addEventListener("click", function (ev) {
+    if (!validate(true)) {
+      ev.preventDefault();
+      status.textContent = "Bitte ergänzen Sie die markierten Felder.";
+      var firstBad = RULES.filter(function (r) { return !r.test(r.input.value.trim()); })[0];
+      if (firstBad) { firstBad.input.focus(); }
+      return;
+    }
+    refreshLink();
+    status.textContent = "Ihr E-Mail-Programm sollte sich jetzt öffnen — bitte dort noch absenden.";
+  });
+
+  copyBtn.addEventListener("click", function () {
+    var payload = "An: " + MAIL + "\nBetreff: " + buildSubject() + "\n\n" + buildBody();
+
+    function done(ok) {
+      status.textContent = ok
+        ? "Nachricht kopiert — jetzt in Ihrem Webmailer einfügen."
+        : "Kopieren hat nicht geklappt. Bitte markieren Sie den Text im Feld und kopieren Sie ihn von Hand.";
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(payload).then(function () { done(true); }, function () { fallback(); });
+    } else {
+      fallback();
+    }
+
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = payload;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e) {
+        done(false);
+      }
+    }
+  });
+
+  refreshLink();
+  validate(false);
+})();
+</script>
